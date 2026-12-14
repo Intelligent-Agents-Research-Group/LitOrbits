@@ -18,8 +18,8 @@ export default defineConfig({
   // from it live, or the root of any other host.
   base: './',
   define: {
-    // Which Lit Orbit drew a saved figure - see src/lib/provenance.ts.
-    __LIT_ORBIT_VERSION__: JSON.stringify(appVersion()),
+    // Which version of LitOrbits drew a saved figure - see src/lib/provenance.ts.
+    __LITORBITS_VERSION__: JSON.stringify(appVersion()),
   },
   build: {
     // The libraries in the bundle come with licences, and those travel with
@@ -45,7 +45,8 @@ function appVersion(): string {
 
 /**
  * Write down which files a published site is made of (see
- * `src/config/publish.ts`), and put Lit Orbit's own licence among them.
+ * `src/config/publish.ts`), and put the licence of LitOrbits itself among
+ * them.
  *
  * The list is the bundle - index.html and everything under assets/ - plus the
  * public files `SITE_PUBLIC_FILES` names. It runs after Vite's own plugins, so
@@ -55,7 +56,7 @@ function publishableSite(): Plugin {
   let root = '';
   let publicDir = '';
   return {
-    name: 'lit-orbit:publishable-site',
+    name: 'litorbits:publishable-site',
     apply: 'build',
     configResolved(config) {
       root = config.root;
@@ -100,7 +101,7 @@ function publishableSite(): Plugin {
  */
 function publishFromDevServer(): Plugin {
   return {
-    name: 'lit-orbit:publish-from-dev-server',
+    name: 'litorbits:publish-from-dev-server',
     apply: 'serve',
     configureServer(server) {
       const { root, cacheDir, logger } = server.config;

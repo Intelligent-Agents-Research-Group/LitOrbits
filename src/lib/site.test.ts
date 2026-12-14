@@ -82,7 +82,7 @@ const INFO: SiteInfo = {
   title: '  AI in CS1: an evidence map ',
   description: 'Studies of AI tools in first-year programming.',
   paper: { citation: 'Liu, J. (2026). A map.', url: 'https://doi.org/10.1234/map' },
-  madeWith: 'https://lit-orbit.example/',
+  madeWith: 'https://litorbits.example/',
 };
 
 /** An author's setup: the guesses, with some of them changed. */
@@ -182,6 +182,12 @@ describe('reading a site.json', () => {
     expect(isSiteConfig({ studies: [] })).toBe(false);
   });
 
+  it('reads a site published while the app was called Lit Orbit', () => {
+    const file = { ...written(), kind: 'lit-orbit-site' };
+    expect(isSiteConfig(file)).toBe(true);
+    expect(readSiteConfig(file)).toEqual(readSiteConfig(written()));
+  });
+
   it('reads a site written while there was still an id role', () => {
     const file = written();
     file.mapping.idKey = 'Title';
@@ -199,7 +205,7 @@ describe('reading a site.json', () => {
 
   it('refuses a format newer than it knows', () => {
     const file = { ...written(), format: 2 };
-    expect(() => readSiteConfig(file)).toThrow(/newer Lit Orbit/);
+    expect(() => readSiteConfig(file)).toThrow(/newer version of LitOrbits/);
   });
 
   it('says where a hand edit went wrong', () => {
@@ -262,7 +268,7 @@ describe('the published page', () => {
     '<!doctype html>',
     '<html lang="en">',
     '  <head>',
-    '    <title>Lit Orbit</title>',
+    '    <title>LitOrbits</title>',
     '  </head>',
     '  <body></body>',
     '</html>',
@@ -273,7 +279,7 @@ describe('the published page', () => {
     const page = publishedIndexHtml(html, config);
     expect(page).toContain('<title>AI in CS1: an evidence map</title>');
     // Indented like the rest of the head, with `</head>` left where it was.
-    expect(page).toContain('\n    <meta name="lit-orbit-site" content="site.json" />\n');
+    expect(page).toContain('\n    <meta name="litorbits-site" content="site.json" />\n');
     expect(page).toContain(
       '\n    <meta name="description" content="Studies of AI tools in first-year programming." />\n  </head>',
     );

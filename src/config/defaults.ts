@@ -292,27 +292,27 @@ export const IMPORT_FILE_TYPES = '.csv,.tsv,.txt,.xlsx,.xls,.json';
  * Everything here except the appearance and the panel widths is cleared by `clearStoredData`.
  */
 export const STORAGE_KEYS = {
-  dataset: 'lit-orbit.dataset.v2',
-  dataMode: 'lit-orbit.dataMode.v1',
-  mapping: 'lit-orbit.mapping.v1',
-  columnRules: 'lit-orbit.columnRules.v1',
-  filters: 'lit-orbit.filters.v2',
-  filterKeys: 'lit-orbit.filters.v1.keys',
-  tierRules: 'lit-orbit.tierRules.v1',
-  tierSource: 'lit-orbit.tierSource.v1',
+  dataset: 'litorbits.dataset.v2',
+  dataMode: 'litorbits.dataMode.v1',
+  mapping: 'litorbits.mapping.v1',
+  columnRules: 'litorbits.columnRules.v1',
+  filters: 'litorbits.filters.v2',
+  filterKeys: 'litorbits.filters.v1.keys',
+  tierRules: 'litorbits.tierRules.v1',
+  tierSource: 'litorbits.tierSource.v1',
   /** The most values a filter may have, when the user set it rather than leaving it to the rule. */
-  filterLimit: 'lit-orbit.filterLimit.v1',
+  filterLimit: 'litorbits.filterLimit.v1',
   /** The name the user gave their course, written in the circle at the centre of the orbit. */
-  courseName: 'lit-orbit.courseName.v1',
+  courseName: 'litorbits.courseName.v1',
   /** What the user wrote about their map the last time they published it as a website. */
-  publish: 'lit-orbit.publish.v1',
+  publish: 'litorbits.publish.v1',
   /** How the loaded file was read - the sheet, the header row - so the kept file can be read the same way. */
-  import: 'lit-orbit.import.v1',
+  import: 'litorbits.import.v1',
   /** Where the user runs the code the file check asks an AI for: a script, a notebook, or Colab. */
-  codeTarget: 'lit-orbit.codeTarget.v1',
-  appearance: 'lit-orbit.appearance.v1',
-  railWidth: 'lit-orbit.railWidth.v1',
-  detailWidth: 'lit-orbit.detailWidth.v1',
+  codeTarget: 'litorbits.codeTarget.v1',
+  appearance: 'litorbits.appearance.v1',
+  railWidth: 'litorbits.railWidth.v1',
+  detailWidth: 'litorbits.detailWidth.v1',
 } as const;
 
 /**
@@ -320,12 +320,13 @@ export const STORAGE_KEYS = {
  * because localStorage holds text and a File is not text. See
  * `src/lib/importStore.ts`.
  */
-export const IMPORT_FILE_STORE = { database: 'lit-orbit', store: 'files', key: 'import' } as const;
+export const IMPORT_FILE_STORE = { database: 'litorbits', store: 'files', key: 'import' } as const;
 
 /**
  * Keys an earlier version stored and this one no longer reads. Nothing writes
  * them any more, but a browser that used that version still holds them, so
- * `clearStoredData` removes them with the rest.
+ * `clearStoredData` removes them with the rest. They keep the name the app had
+ * when they were written (see `src/lib/legacyStorage.ts`).
  */
 export const RETIRED_STORAGE_KEYS = [
   /** The AI-selected shortlist: row numbers, and a fingerprint of their batch. */

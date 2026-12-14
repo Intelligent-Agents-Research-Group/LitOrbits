@@ -66,9 +66,9 @@ describe('the instruction for an assistant', () => {
   });
 
   it('names the file to write next to the original', () => {
-    expect(reshapeInstruction(batch, workbook, [], 'script')).toContain('"screening-for-lit-orbit.xlsx"');
+    expect(reshapeInstruction(batch, workbook, [], 'script')).toContain('"screening-for-litorbits.xlsx"');
     const bare = buildDataset('list', [{ a: 1 }], 'file');
-    expect(reshapeInstruction(bare, null, [], 'script')).toContain('"list-for-lit-orbit.csv"');
+    expect(reshapeInstruction(bare, null, [], 'script')).toContain('"list-for-litorbits.csv"');
   });
 
   it('carries the shape the reader does best with', () => {
@@ -81,13 +81,13 @@ describe('the instruction for an assistant', () => {
     const text = reshapeInstruction(batch, workbook, [], 'script');
     expect(text).toContain('check for a second separator');
     expect(text).toContain(
-      `yet more remain than Lit Orbit can filter on (${filterMaxCategories(batch.rows.length)} at most for this file)`,
+      `yet more remain than LitOrbits can filter on (${filterMaxCategories(batch.rows.length)} at most for this file)`,
     );
   });
 
   it('asks for one script, run with one command beside the file', () => {
     const text = reshapeInstruction(batch, workbook, [], 'script');
-    expect(text).toContain('run with one command: python reshape_for_lit_orbit.py.');
+    expect(text).toContain('run with one command: python reshape_for_litorbits.py.');
     expect(text).toContain('The file name "screening.xlsx" is set on its first lines');
     expect(text).not.toMatch(/notebook|Colab/);
   });

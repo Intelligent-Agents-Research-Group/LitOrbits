@@ -48,7 +48,7 @@ export interface FileWarning {
   message: string;
   /** What to ask for instead: the line the instruction for an AI carries, unless it asks the user instead. */
   fix: string;
-  /** Columns only the user can name, by the name Lit Orbit gave them: the instruction has the AI ask. */
+  /** Columns only the user can name, by the name LitOrbits gave them: the instruction has the AI ask. */
   names?: string[];
   /** The separators the column uses between values, main one first: the instruction has the AI ask what each does. */
   separators?: string[];

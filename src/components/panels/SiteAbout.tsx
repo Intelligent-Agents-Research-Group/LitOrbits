@@ -35,10 +35,10 @@ export function SiteAbout({ site, dataset }: SiteAboutProps) {
         Made with{' '}
         {site.madeWith ? (
           <a className={styles.link} href={site.madeWith} target="_blank" rel="noopener noreferrer">
-            Lit Orbit
+            LitOrbits
           </a>
         ) : (
-          'Lit Orbit'
+          'LitOrbits'
         )}
       </p>
     </Section>

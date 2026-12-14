@@ -45,7 +45,7 @@ export function Header({
   if (mode === 'site' && site) {
     // A published site is its author's map: its title, a way to the paper,
     // and none of the controls that would lead a reader away from the batch.
-    const title = site.title || 'Lit Orbit';
+    const title = site.title || 'LitOrbits';
     return (
       <header className={styles.header}>
         <h1 className={styles.siteTitle} title={title}>
@@ -67,7 +67,7 @@ export function Header({
 
   return (
     <header className={styles.header}>
-      <h1 className={styles.title}>Lit Orbit</h1>
+      <h1 className={styles.title}>LitOrbits</h1>
       <span className={styles.subtitle}>{TAGLINE}</span>
       <div className={styles.actions}>
         {/* The example is already set up, so only a batch of the user's own has

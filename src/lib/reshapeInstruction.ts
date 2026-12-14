@@ -8,7 +8,7 @@ import type { ImportReading } from './importInfo';
 
 /**
  * An instruction for an AI assistant, written for the user to paste: what the
- * file is, the shape Lit Orbit reads best, what the file check found, and a
+ * file is, the shape LitOrbits reads best, what the file check found, and a
  * request for the Python that writes a copy in that shape.
  *
  * It is written out rather than acted on because the app never sees an AI,
@@ -63,7 +63,7 @@ export const CODE_TARGETS = [
 export type CodeTarget = (typeof CODE_TARGETS)[number]['id'];
 
 /** The script the instruction asks for, named so the terminal line can name it too. */
-const SCRIPT_NAME = 'reshape_for_lit_orbit.py';
+const SCRIPT_NAME = 'reshape_for_litorbits.py';
 
 export function reshapeInstruction(
   batch: Dataset,
@@ -73,12 +73,12 @@ export function reshapeInstruction(
 ): string {
   const lines: string[] = [];
   lines.push(
-    'I have a spreadsheet of studies from a literature review that I want to load into Lit Orbit, a tool that reads CSV, TSV, XLSX and JSON files and reads every column on its own. Please write Python code, using pandas, that reads my file and writes a copy in the shape described below, delivered as described at the end. Keep every study and every column, change nothing but the shape, invent no values, and say what changed.',
+    'I have a spreadsheet of studies from a literature review that I want to load into LitOrbits, a tool that reads CSV, TSV, XLSX and JSON files and reads every column on its own. Please write Python code, using pandas, that reads my file and writes a copy in the shape described below, delivered as described at the end. Keep every study and every column, change nothing but the shape, invent no values, and say what changed.',
     '',
     'My file',
     ...describeFile(batch, reading).map(bullet),
     '',
-    'The shape Lit Orbit reads best',
+    'The shape LitOrbits reads best',
     ...FILE_SHAPE.map((line) => bullet(`${line.rule} ${line.detail}`)),
     bullet(`Saved as UTF-8 CSV or as XLSX, with at most ${MAX_ROWS} rows.`),
     '',
@@ -87,7 +87,7 @@ export function reshapeInstruction(
   if (warnings.length === 0) {
     lines.push(
       bullet(
-        'Lit Orbit found nothing in particular. Check the file against the shape above and change only what strays from it.',
+        'LitOrbits found nothing in particular. Check the file against the shape above and change only what strays from it.',
       ),
     );
   } else {
@@ -103,7 +103,7 @@ export function reshapeInstruction(
   }
   lines.push(
     bullet(
-      `In every other column that holds several values per cell, check for a second separator. A column can separate values with more than one character ("A; B, C"), and splitting on one leaves pieces that still hold the other: split on the main separator, then look at what remains for another character that sits between values (another of ; , / | or a line break, or " + ", " & ", the word "and"); if there is one, split on it too, and write every value separated by a semicolon. The sign of it is that splitting on one character lowers the number of distinct values, yet more remain than Lit Orbit can filter on (${filterMaxCategories(batch.rows.length)} at most for this file). If no second separator is found and too many values remain, merge them into fewer categories, one spelling each.`,
+      `In every other column that holds several values per cell, check for a second separator. A column can separate values with more than one character ("A; B, C"), and splitting on one leaves pieces that still hold the other: split on the main separator, then look at what remains for another character that sits between values (another of ; , / | or a line break, or " + ", " & ", the word "and"); if there is one, split on it too, and write every value separated by a semicolon. The sign of it is that splitting on one character lowers the number of distinct values, yet more remain than LitOrbits can filter on (${filterMaxCategories(batch.rows.length)} at most for this file). If no second separator is found and too many values remain, merge them into fewer categories, one spelling each.`,
     ),
     '',
     'How to deliver it',
@@ -130,17 +130,17 @@ function fixFor(warning: FileWarning): string {
 }
 
 /**
- * The question to ask about a column that uses several separators. Lit Orbit
+ * The question to ask about a column that uses several separators. LitOrbits
  * splits a column on one character and reads no column on two, so whatever
  * the user answers has to leave one separator at most in the column; left
  * unanswered, the main one is kept and the rest are rewritten as it.
  */
 function separatorQuestion(key: string, separators: readonly string[]): string {
   const [main, ...rest] = separators;
-  return `Ask me what each of ${prose(separators.map(delimiterName))} does in this column: separating values that stay in one cell, splitting the column into separate columns ("${key} 1", "${key} 2" and so on, in order), or just part of the text. The column can keep one separator at most, since Lit Orbit splits a column on one character only and does not adapt to more; any other separator between values is rewritten as the kept one. If I do not say, keep ${delimiterName(main)} and rewrite ${prose(rest.map(delimiterName))} as it.`;
+  return `Ask me what each of ${prose(separators.map(delimiterName))} does in this column: separating values that stay in one cell, splitting the column into separate columns ("${key} 1", "${key} 2" and so on, in order), or just part of the text. The column can keep one separator at most, since LitOrbits splits a column on one character only and does not adapt to more; any other separator between values is rewritten as the kept one. If I do not say, keep ${delimiterName(main)} and rewrite ${prose(rest.map(delimiterName))} as it.`;
 }
 
-/** "Column 3" -> "3rd": where a column Lit Orbit named by position sits. */
+/** "Column 3" -> "3rd": where a column LitOrbits named by position sits. */
 function position(key: string): string {
   const n = /^Column (\d+)$/.exec(key)?.[1];
   return n === undefined ? `"${key}"` : ordinal(Number(n));
@@ -223,12 +223,12 @@ function format(name: string): string {
   }
 }
 
-/** "batch.xlsx" -> "batch-for-lit-orbit.xlsx"; a name with no extension gets ".csv". */
+/** "batch.xlsx" -> "batch-for-litorbits.xlsx"; a name with no extension gets ".csv". */
 function outputName(name: string): string {
   const dot = name.lastIndexOf('.');
   const stem = dot > 0 ? name.slice(0, dot) : name;
   const suffix = dot > 0 ? name.slice(dot) : '.csv';
-  return `${stem}-for-lit-orbit${suffix}`;
+  return `${stem}-for-litorbits${suffix}`;
 }
 
 function columnList(keys: string[]): string {

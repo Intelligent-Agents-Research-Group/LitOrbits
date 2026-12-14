@@ -10,12 +10,12 @@ import { ErrorScreen } from './ErrorScreen';
 export function StartupError({ message, published }: { message: string; published: boolean }) {
   return (
     <ErrorScreen
-      title={published ? 'This page could not start' : 'Lit Orbit could not start'}
+      title={published ? 'This page could not start' : 'LitOrbits could not start'}
       message={message}
       hint={
         published ? (
           <>
-            This page is a site published from Lit Orbit, and its batch is the file <code>{SITE_CONFIG_FILE}</code> next
+            This page is a site published from LitOrbits, and its batch is the file <code>{SITE_CONFIG_FILE}</code> next
             to its <code>index.html</code>. If you published it, check that the file was uploaded with the others, then
             reload.
           </>

@@ -18,7 +18,7 @@ export const SITE_FILES_MANIFEST = 'site-files.json';
  * makes one when a site is published (see `vite.config.ts`), and serves it
  * here rather than beside the page, where its own index.html already is.
  */
-export const DEV_SITE_BASE = '/@lit-orbit-site/';
+export const DEV_SITE_BASE = '/@litorbits-site/';
 
 /** The batch of a published site and how it is read, next to its index.html. */
 export const SITE_CONFIG_FILE = 'site.json';
@@ -28,9 +28,9 @@ export const SITE_CONFIG_FILE = 'site.json';
  * `site.json`. Our own index.html has none, which is how the app tells the two
  * apart before it has read anything.
  */
-export const SITE_MARKER = 'lit-orbit-site';
+export const SITE_MARKER = 'litorbits-site';
 
-/** Lit Orbit's own licence, copied from the repository root by the build. */
+/** The licence of LitOrbits itself, copied from the repository root by the build. */
 export const SITE_LICENSE_FILE = 'LICENSE.txt';
 
 /** The licences of the libraries the build bundles, written by Vite. */

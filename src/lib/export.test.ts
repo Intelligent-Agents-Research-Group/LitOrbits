@@ -136,6 +136,6 @@ describe('the file name', () => {
   });
 
   it('falls back to the app name when the batch name has nothing to slug', () => {
-    expect(exportFileName('...', 'matches', 'json')).toBe('lit-orbit-matches.json');
+    expect(exportFileName('...', 'matches', 'json')).toBe('litorbits-matches.json');
   });
 });

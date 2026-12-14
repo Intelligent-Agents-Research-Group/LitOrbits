@@ -63,7 +63,7 @@ export function FileCheck({ warnings, instructions }: FileCheckProps) {
         <summary className={styles.summary}>Ask an AI to reshape the file</summary>
         <p className={styles.note}>
           Copy the text below into an AI assistant such as ChatGPT or Claude: it writes the Python that saves a copy of
-          the file in the shape Lit Orbit reads best{clean ? '' : ', with each point above put right'}.
+          the file in the shape LitOrbits reads best{clean ? '' : ', with each point above put right'}.
           {warnings.some(asksTheUser) && ' It first asks you what only you can say, such as what to call a column.'}{' '}
           Nothing leaves this page: the text is yours to take. It names the file and its columns, and quotes no cell
           beyond the one a point above quotes.

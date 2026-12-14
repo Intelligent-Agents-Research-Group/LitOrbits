@@ -22,7 +22,7 @@ interface LandingProps {
 }
 
 /**
- * The landing page: what Lit Orbit is, how to read it, and the two ways in.
+ * The landing page: what LitOrbits is, how to read it, and the two ways in.
  * It is the whole screen rather than a dialog, because the choice decides what
  * the rest of the app shows - the example goes straight to the orbit, and
  * building your own goes through the three setup pages first.
@@ -46,7 +46,7 @@ export function Landing(props: LandingProps) {
       <header className={styles.topbar}>
         <span className={styles.brand}>
           <BrandMark />
-          Lit Orbit
+          LitOrbits
         </span>
         <nav className={styles.nav}>
           <a className={styles.navLink} href="#when-to-use">
@@ -72,7 +72,7 @@ export function Landing(props: LandingProps) {
               Every study in your batch, <span className={styles.accent}>orbiting your course.</span>
             </h1>
             <p className={styles.lede}>
-              Lit Orbit turns a spreadsheet of studies into one picture. Your course sits at the centre and each study
+              LitOrbits turns a spreadsheet of studies into one picture. Your course sits at the centre and each study
               is a dot: the nearer the middle, the stronger its evidence, and the bolder the dot, the more of your
               course it shares — so the studies worth reading first are the bold ones near the middle.
             </p>
@@ -103,7 +103,7 @@ export function Landing(props: LandingProps) {
 
         <section className={styles.fit} id="when-to-use">
           <p className={styles.sectionEyebrow}>Is it for you?</p>
-          <h2 className={styles.sectionTitle}>When to reach for Lit Orbit</h2>
+          <h2 className={styles.sectionTitle}>When to reach for LitOrbits</h2>
           <p className={styles.sectionLede}>
             It answers one question well: of these studies, which were run somewhere like my course, and how strong is
             their evidence? Here is where that question comes up, and where another picture serves better.
@@ -133,7 +133,7 @@ export function Landing(props: LandingProps) {
                 answers it at a glance; rings and wedges do not.
               </FitPoint>
               <FitPoint lead="The answer is a number.">
-                Lit Orbit sizes and colours dots. It pools no effects and computes nothing from them; a meta-analysis
+                LitOrbits sizes and colours dots. It pools no effects and computes nothing from them; a meta-analysis
                 wants a forest plot.
               </FitPoint>
               <FitPoint lead="The batch is mostly prose.">
@@ -174,7 +174,7 @@ export function Landing(props: LandingProps) {
           <p className={styles.privacy}>
             <LockIcon />
             <span>
-              <strong>Nothing you load leaves this device.</strong> Files are read inside your browser: Lit Orbit has no
+              <strong>Nothing you load leaves this device.</strong> Files are read inside your browser: LitOrbits has no
               server to send them to, keeps no copy and needs no account. So a reload does not lose your work, your
               batch and settings are kept in this browser's own storage — and only there.
             </span>
@@ -218,7 +218,7 @@ function Feature({ title, children }: { title: string; children: string }) {
   );
 }
 
-/** One of the two columns of "When to reach for Lit Orbit": a title over a list of points. */
+/** One of the two columns of "When to reach for LitOrbits": a title over a list of points. */
 function FitCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className={styles.fitCard}>

@@ -101,7 +101,7 @@ export function Setup({
   return (
     <div className={styles.screen}>
       <header className={styles.topbar}>
-        <span className={styles.brand}>Lit Orbit</span>
+        <span className={styles.brand}>LitOrbits</span>
         <ol className={styles.stepper} aria-label="Setup steps">
           {STEPS.map((candidate, n) => (
             <StepLink

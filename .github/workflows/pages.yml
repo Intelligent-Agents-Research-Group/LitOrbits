@@ -25,7 +25,7 @@ jobs:
     # Only the original repository deploys: a fork or a copy has a Pages site
     # of its own to set up, and until it does every push to it would end in a
     # failed run. Put the copy's name here to deploy it.
-    if: github.repository == 'Intelligent-Agents-Research-Group/lit-orbit'
+    if: github.repository == 'Intelligent-Agents-Research-Group/LitOrbits'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

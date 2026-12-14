@@ -39,7 +39,7 @@ export function siteArchiveFiles(
   const index = appFiles.get('index.html');
   if (!index) throw new Error('The app has no index.html to publish.');
   const encoder = new TextEncoder();
-  const title = config.title || 'Lit Orbit';
+  const title = config.title || 'LitOrbits';
   const files: Record<string, Uint8Array> = Object.fromEntries(appFiles);
   files['index.html'] = encoder.encode(publishedIndexHtml(new TextDecoder().decode(index), config));
   files[SITE_CONFIG_FILE] = encoder.encode(serialiseSiteConfig(config));
@@ -57,7 +57,7 @@ export function siteArchiveFiles(
 
 /** What the download is called: the site's title, when it has any letters a file name can hold. */
 export function siteArchiveName(title: string): string {
-  return `${slug(title) || 'lit-orbit'}-site.zip`;
+  return `${slug(title) || 'litorbits'}-site.zip`;
 }
 
 /**
@@ -95,7 +95,7 @@ async function fetchManifest(base: string): Promise<string[]> {
     throw new Error(
       import.meta.env.DEV
         ? 'the development server could not build the app to publish; the terminal it runs in says why.'
-        : `${SITE_FILES_MANIFEST} is missing, so this copy of Lit Orbit cannot publish: it was not served from a build (npm run build).`,
+        : `${SITE_FILES_MANIFEST} is missing, so this copy of LitOrbits cannot publish: it was not served from a build (npm run build).`,
     );
   }
   return listed;

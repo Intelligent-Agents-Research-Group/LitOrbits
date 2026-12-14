@@ -2,6 +2,7 @@ import { IMPORT_FILE_STORE } from '../config/defaults';
 import type { Dataset } from '../data/model';
 import { buildDataset } from './dataset';
 import type { ImportInfo, ImportReading } from './importInfo';
+import { adoptLegacyFile } from './legacyStorage';
 import { parseFile } from './parse';
 import { readSiteFile, siteBatch } from './site';
 import { storageKey } from './storage';
@@ -38,8 +39,17 @@ function database(): Promise<IDBDatabase> {
         return;
       }
       const request = indexedDB.open(DATABASE, 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(STORE);
-      request.onsuccess = () => resolve(request.result);
+      let made = false;
+      request.onupgradeneeded = () => {
+        made = true;
+        request.result.createObjectStore(STORE);
+      };
+      // A database made just now may have a file to take over from the
+      // app's old name (see `legacyStorage.ts`).
+      request.onsuccess = () => {
+        const db = request.result;
+        resolve(made ? adoptLegacyFile(db).then(() => db) : db);
+      };
       request.onerror = () => reject(request.error ?? new Error('IndexedDB could not be opened.'));
     });
     opening.catch(() => {

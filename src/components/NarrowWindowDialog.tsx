@@ -49,7 +49,7 @@ function Warning({ min }: { min: number }) {
       }
     >
       <p className={styles.body}>
-        Lit Orbit is drawn for a window at least <strong>{min}px</strong> wide. Below that the panels stack under the
+        LitOrbits is drawn for a window at least <strong>{min}px</strong> wide. Below that the panels stack under the
         orbit and there is little room left for it. Widen the window — or turn the device sideways — for the full
         layout.
       </p>

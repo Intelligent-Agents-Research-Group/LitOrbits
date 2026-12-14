@@ -1,6 +1,6 @@
 # Publishing this folder
 
-This folder is a finished static website exported from Lit Orbit: an orbit
+This folder is a finished static website exported from LitOrbits: an orbit
 view of one literature batch, "{{title}}". Your task is to publish it on
 GitHub Pages, or to update a site that was published from an earlier export.
 There is no build step and nothing to install beyond git and the GitHub CLI.
@@ -39,7 +39,7 @@ Run these in this folder, with `<name>` the repository name the user confirmed:
 ```
 git init -b main
 git add -A
-git commit -m "Publish Lit Orbit site"
+git commit -m "Publish LitOrbits site"
 gh repo create <name> --public --source=. --push
 gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=main" -f "source[path]=/"
 ```
@@ -84,7 +84,7 @@ Then, in either case:
 
 ```
 git add -A
-git commit -m "Update Lit Orbit site"
+git commit -m "Update LitOrbits site"
 git push origin main
 ```
 

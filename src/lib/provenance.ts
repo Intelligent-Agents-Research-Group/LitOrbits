@@ -9,31 +9,31 @@ import type { FilterState } from './matching';
  * Where a saved figure came from: the batch it was drawn from, every choice
  * that shaped it, and what it shows, written into the figure itself.
  *
- * The figure is a function of what is recorded here and of the Lit Orbit that
- * drew it, nothing else - no clock, no random number, no turn of the orbit.
- * So two figures saved from the same batch under the same settings by the
- * same version are the same file, byte for byte, and a reader holding the
- * batch can check a figure by drawing it again and comparing.
+ * The figure is a function of what is recorded here and of the version of
+ * LitOrbits that drew it, nothing else - no clock, no random number, no turn
+ * of the orbit. So two figures saved from the same batch under the same
+ * settings by the same version are the same file, byte for byte, and a reader
+ * holding the batch can check a figure by drawing it again and comparing.
  *
  * Nothing in the record depends on when it was made, for the same reason: a
  * date would make every save a different file.
  */
 
 /** Written into every record, so a file of ours is told apart from any other JSON. */
-export const PROVENANCE_KIND = 'lit-orbit-provenance';
+export const PROVENANCE_KIND = 'litorbits-provenance';
 
 /** The shape of the record. Raised when a field changes meaning, not when one is added. */
 export const PROVENANCE_FORMAT = 1;
 
 /** What the record calls the app; also written into the figure's own metadata. */
-export const TOOL_NAME = 'Lit Orbit';
+export const TOOL_NAME = 'LitOrbits';
 
 /**
- * The Lit Orbit this build is: the commit it was built from (`git describe`),
- * with `-dirty` when the tree had changes nobody committed. Set at build time
- * in vite.config.ts.
+ * The version of LitOrbits this build is: the commit it was built from
+ * (`git describe`), with `-dirty` when the tree had changes nobody committed.
+ * Set at build time in vite.config.ts.
  */
-export const TOOL_VERSION: string = __LIT_ORBIT_VERSION__;
+export const TOOL_VERSION: string = __LITORBITS_VERSION__;
 
 /** Everything the figure was drawn from. */
 export interface ProvenanceInput {
@@ -52,7 +52,7 @@ export interface ProvenanceInput {
   /** What the centre of the figure says. */
   centreLabel: string;
   model: OrbitModel;
-  /** Where this Lit Orbit is served from, so a reader can find the tool; empty when not known. */
+  /** Where this copy of LitOrbits is served from, so a reader can find the tool; empty when not known. */
   toolUrl: string;
 }
 

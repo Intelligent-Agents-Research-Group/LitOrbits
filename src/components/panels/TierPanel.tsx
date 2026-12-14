@@ -16,7 +16,7 @@ import styles from './TierPanel.module.css';
 interface TierPanelProps {
   /**
    * Whose rings these are, when they are not the user's to set: ours, for the
-   * example we ship, or the author's, on a site published from Lit Orbit.
+   * example we ship, or the author's, on a site published from LitOrbits.
    * Either way the panel only reports them.
    */
   locked: 'example' | 'site' | null;
