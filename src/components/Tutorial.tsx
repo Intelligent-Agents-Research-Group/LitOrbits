@@ -3,7 +3,7 @@ import { cx } from '../lib/cx';
 import styles from './Tutorial.module.css';
 
 /**
- * The tour on the landing page: what Lit Orbit draws, and how a file becomes
+ * The tour on the landing page: what LitOrbits draws, and how a file becomes
  * that picture.
  *
  * It sits in front of both ways in. Someone viewing the example needs it to

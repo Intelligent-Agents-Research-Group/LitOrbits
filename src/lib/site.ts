@@ -17,7 +17,7 @@ import { buildDataset } from './dataset';
 import { isRecord, parseJson } from './json';
 
 /**
- * A site published from Lit Orbit: one batch, read the way its author set it
+ * A site published from LitOrbits: one batch, read the way its author set it
  * up, in a folder of its own. The app is the same one this page runs; what
  * makes it that site is `site.json` beside its index.html, which is what this
  * module writes and reads.
@@ -28,13 +28,19 @@ import { isRecord, parseJson } from './json';
  */
 
 /** Written into every site.json, so a file of ours is told apart from any other JSON. */
-const SITE_KIND = 'lit-orbit-site';
+const SITE_KIND = 'litorbits-site';
+
+/**
+ * What `SITE_KIND` was while the app was called Lit Orbit. A site published
+ * then is still read: its author loads its site.json to change the site.
+ */
+const LEGACY_SITE_KIND = 'lit-orbit-site';
 
 /**
  * The shape of site.json. A published site carries the app it was published
  * with, so it only ever reads the format it wrote; this number is for reading
- * one back into a later Lit Orbit, which refuses a format it does not know
- * rather than misreading it.
+ * one back into a later version of LitOrbits, which refuses a format it does
+ * not know rather than misreading it.
  */
 export const SITE_FORMAT = 1;
 
@@ -46,7 +52,7 @@ export interface SiteInfo {
   description: string;
   /** The paper the map belongs to: a citation, a link, both or neither. */
   paper: { citation: string; url: string };
-  /** The Lit Orbit it was made with, for the credit line; empty when not known. */
+  /** The copy of LitOrbits it was made with, for the credit line; empty when not known. */
   madeWith: string;
 }
 
@@ -96,8 +102,8 @@ export interface PublishDraft {
 
 /**
  * The site.json for a setup. Every column gets its rule written out, even one
- * read whole: which columns a later Lit Orbit would guess a split for is not
- * something a published map should depend on.
+ * read whole: which columns a later version of LitOrbits would guess a split
+ * for is not something a published map should depend on.
  */
 export function siteConfigFrom(setup: SiteSetup, info: SiteInfo): SiteConfig {
   const columns = Object.keys(setup.batch.rows[0] ?? {});
@@ -161,7 +167,7 @@ export function serialiseSiteConfig(config: SiteConfig): string {
 
 /** True when `value` says it is a site.json, whether or not the rest of it holds up. */
 export function isSiteConfig(value: unknown): boolean {
-  return isRecord(value) && value.kind === SITE_KIND;
+  return isRecord(value) && (value.kind === SITE_KIND || value.kind === LEGACY_SITE_KIND);
 }
 
 /**
@@ -173,13 +179,13 @@ export function isSiteConfig(value: unknown): boolean {
  * that cannot render.
  */
 export function readSiteConfig(value: unknown): SiteConfig {
-  if (!isSiteConfig(value)) throw new Error(`This is not a Lit Orbit ${SITE_CONFIG_FILE}.`);
+  if (!isSiteConfig(value)) throw new Error(`This is not a LitOrbits ${SITE_CONFIG_FILE}.`);
   const file = value as Record<string, unknown>;
   const format = file.format;
   if (typeof format !== 'number' || format > SITE_FORMAT || format < 1) {
     throw new Error(
       typeof format === 'number' && format > SITE_FORMAT
-        ? `This ${SITE_CONFIG_FILE} was written by a newer Lit Orbit (format ${format}); this one reads format ${SITE_FORMAT}.`
+        ? `This ${SITE_CONFIG_FILE} was written by a newer version of LitOrbits (format ${format}); this one reads format ${SITE_FORMAT}.`
         : `This ${SITE_CONFIG_FILE} does not say which format it is in.`,
     );
   }
@@ -281,13 +287,13 @@ export function presetFromSite(config: SiteConfig): Preset {
  */
 export function publishedIndexHtml(html: string, config: SiteConfig): string {
   const title = /<title>[\s\S]*?<\/title>/;
-  if (!title.test(html) || !html.includes('</head>')) throw new Error('index.html is not the one Lit Orbit builds.');
+  if (!title.test(html) || !html.includes('</head>')) throw new Error('index.html is not the one LitOrbits builds.');
   const meta = [`<meta name="${SITE_MARKER}" content="${SITE_CONFIG_FILE}" />`];
   if (config.description) meta.push(`<meta name="description" content="${escapeHtml(config.description)}" />`);
   // Replaced through functions, so a `$` in a title is written rather than
   // read as a pattern. The tags go in one level deeper than `</head>` sits.
   return html
-    .replace(title, () => `<title>${escapeHtml(config.title || 'Lit Orbit')}</title>`)
+    .replace(title, () => `<title>${escapeHtml(config.title || 'LitOrbits')}</title>`)
     .replace(
       /([ \t]*)<\/head>/,
       (_match, indent: string) => meta.map((tag) => `${indent}  ${tag}\n`).join('') + `${indent}</head>`,

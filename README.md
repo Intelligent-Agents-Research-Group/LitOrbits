@@ -1,4 +1,4 @@
-# Lit Orbit
+# LitOrbits
 
 An orbit view of a literature batch. Your course sits at the centre; every
 study is a dot that orbits it. The ring a dot sits on is its evidence tier
@@ -30,7 +30,7 @@ up, and what it makes of what the browser kept and what the address names.
 GitHub Actions lints, tests and builds every push and pull request
 (`.github/workflows/check.yml`), forks included. A push to `main` is also
 built and put up on GitHub Pages (`.github/workflows/pages.yml`), at
-<https://intelligent-agents-research-group.github.io/lit-orbit/>.
+<https://intelligent-agents-research-group.github.io/LitOrbits/>.
 
 Publishing a site copies the built app. `npm run preview` and the deployed app
 copy the build they serve; `npm run dev` has none, so publishing from it builds
@@ -38,7 +38,7 @@ one first, which takes a few seconds.
 
 ## The landing page
 
-The app opens on a landing page: what Lit Orbit is, when to reach for it and
+The app opens on a landing page: what LitOrbits is, when to reach for it and
 when another picture serves better (a grid of gaps, a pooled effect, a figure
 in print), a tutorial on how to read an orbit (the centre, the rings, the
 wedges, a full match and a near miss, and the four steps a file goes through
@@ -91,6 +91,11 @@ is read, the filters and the tier rules go into this browser's
 `localStorage` so a reload does not lose the setup. *Clear stored data* on the
 landing page removes all of it (the light / dark choice, the panel widths and
 the code tab of the file check are kept: they say nothing about the data).
+
+Until December 2026 the app was called Lit Orbit, and what it kept was stored
+under that name. The first time a browser that kept something then opens the
+app again, it is moved to the names used now (`src/lib/legacyStorage.ts`), so
+nobody's setup is lost to the rename.
 
 A browser gives a page a few megabytes of that, which a large batch of long
 answers can exceed. The app says so when it happens rather than letting the
@@ -223,10 +228,10 @@ every question in one message, before it writes any code - rather than asking
 them on the page:
 
 - **What to call an unnamed column.** A column the user gives no name keeps
-  the one Lit Orbit gave it (`Column 3`).
+  the one LitOrbits gave it (`Column 3`).
 - **What each separator does**, for a column found using several: separating
   values that stay in one cell, splitting the column into separate columns
-  (`tools 1`, `tools 2`, ...), or being part of the text. Lit Orbit only warns
+  (`tools 1`, `tools 2`, ...), or being part of the text. LitOrbits only warns
   about such a column and reads it on one separator, so the column may keep
   one at most; any other separator between values is rewritten as the kept
   one. Unanswered, the main separator is kept.
@@ -396,15 +401,16 @@ unrotated, with no study hovered or opened. The dialog starts on the palette
 the page is in - light or dark, see *Light and dark* - and either can be
 picked there without changing the page. Nothing in it depends on the clock or on chance, so
 saving twice under the same settings with the same version gives the same file,
-byte for byte. A line at its foot names the Lit Orbit that drew it and the
-start of the batch's fingerprint.
+byte for byte. A line at its foot names the version of LitOrbits that drew it
+and the start of the batch's fingerprint.
 
 The **provenance record** (`src/lib/provenance.ts`) says where the figure came
 from:
 
-- `tool` - the Lit Orbit that drew it: the commit it was built from, as
-  `git describe --always --dirty --tags` names it at build time (`-dirty` when
-  the build had changes nobody committed), and the address it was served from;
+- `tool` - the version of LitOrbits that drew it: the commit it was built
+  from, as `git describe --always --dirty --tags` names it at build time
+  (`-dirty` when the build had changes nobody committed), and the address it
+  was served from;
 - `batch` - its name, size and columns, and a SHA-256 fingerprint of its table
   (the column names and every cell, as the file wrote them), so renaming the
   file does not change it and changing one cell does;
@@ -460,9 +466,9 @@ How the pieces fit:
   named in `SITE_PUBLIC_FILES` (`src/config/publish.ts`).
 - The development server serves the source, not a build. When a site is
   published from it, it runs `vite build` into `node_modules/.vite/site` and
-  serves that build under `/@lit-orbit-site/`, so the site is made of the
+  serves that build under `/@litorbits-site/`, so the site is made of the
   source as it is at that moment.
-- A published `index.html` carries `<meta name="lit-orbit-site" content="site.json">`.
+- A published `index.html` carries `<meta name="litorbits-site" content="site.json">`.
   `main.tsx` looks for it before fetching anything: with it, the page is a
   published site and reads its `site.json`; without it, the page is this app
   and reads the example.
@@ -570,6 +576,7 @@ src/
                            (what the reader made of a table), reshapeInstruction
                            (the text for an AI assistant), matching, tiers, layout,
                            export, text, theme, appearance, storage,
+                           legacyStorage (what a browser kept under the old name),
                            site (site.json), publish (the ZIP of a site),
                            provenance (where a saved figure came from), figure
                            (the orbit as shapes), figureSvg, figurePdf (those
@@ -621,4 +628,4 @@ rules) is kept in `localStorage`, so a reload keeps your setup. Use *use our bat
 
 The code is released under the MIT License - see `LICENSE`. Every published
 site carries a copy (`LICENSE.txt`), next to the licences of the libraries it
-bundles. To cite Lit Orbit, use `CITATION.cff`.
+bundles. To cite LitOrbits, use `CITATION.cff`.

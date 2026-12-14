@@ -143,7 +143,7 @@ export async function serialiseRows(
  */
 export function exportFileName(datasetName: string, part: string, format: ExportFormat): string {
   const withoutExtension = datasetName.replace(/\.[a-z0-9]+$/i, '');
-  return `${slug(withoutExtension) || 'lit-orbit'}-${part}.${exportFormat(format).extension}`;
+  return `${slug(withoutExtension) || 'litorbits'}-${part}.${exportFormat(format).extension}`;
 }
 
 /** Hand a file to the browser to save. Nothing is uploaded: the blob is local. */

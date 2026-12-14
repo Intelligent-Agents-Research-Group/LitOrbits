@@ -3,7 +3,7 @@ import type { ColumnMapping, ColumnRules, Dataset } from './model';
 
 /**
  * A batch that arrives already set up: the example we ship, or the batch of a
- * site published from Lit Orbit. Everything a user would otherwise decide on
+ * site published from LitOrbits. Everything a user would otherwise decide on
  * the setup pages has been decided here - by us for the example, by the
  * site's author for a published one.
  */

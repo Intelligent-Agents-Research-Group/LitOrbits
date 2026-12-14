@@ -125,7 +125,7 @@ export function FigureDialog({ input, colourLabel, appearance, onClose }: Figure
       <div className={styles.record}>
         <p className={styles.recordTitle}>The provenance record</p>
         <ul className={styles.recordList}>
-          <li>Which Lit Orbit drew it, and a SHA-256 fingerprint of the batch it was drawn from.</li>
+          <li>Which version of LitOrbits drew it, and a SHA-256 fingerprint of the batch it was drawn from.</li>
           <li>Every setting: column rules and roles, your course, and the evidence tier rules.</li>
           <li>The counts the figure shows: per ring, per wedge and per colour.</li>
         </ul>

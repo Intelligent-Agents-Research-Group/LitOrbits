@@ -111,7 +111,7 @@ describe('the screen that comes up', () => {
     renderApp();
     expect(landingButton('Build your own')).toBeTruthy();
     expect(landingButton('View an example')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'When to reach for Lit Orbit' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'When to reach for LitOrbits' })).toBeTruthy();
     // Nothing was open before, so there is nothing to go back to.
     expect(screen.queryByRole('button', { name: 'Back to what I had open' })).toBeNull();
   });
@@ -205,7 +205,7 @@ describe('building your own', () => {
     expect(screen.getByText(new RegExp(`^${example.batch.rows.length} studies`))).toBeTruthy();
   });
 
-  it('refuses a site.json from a newer Lit Orbit, saying why, rather than reading it as a table', async () => {
+  it('refuses a site.json from a newer version of LitOrbits, saying why, rather than reading it as a table', async () => {
     const user = userEvent.setup();
     const config = siteConfigFrom(
       { ...example, columnRules: example.batch.rules, courseName: '' },
@@ -216,7 +216,7 @@ describe('building your own', () => {
     await user.click(landingButton('Build your own'));
     await user.upload(fileInput(container), new File([newer], 'site.json'));
 
-    expect(await screen.findByText(/written by a newer Lit Orbit/)).toBeTruthy();
+    expect(await screen.findByText(/written by a newer version of LitOrbits/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /Next: your columns/ }).hasAttribute('disabled')).toBe(true);
   });
 
@@ -233,7 +233,7 @@ describe('building your own', () => {
     expect(instruction.value).toContain('1. "tools" uses both a semicolon and a comma');
     expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
     // The tabs ask for the same changes as different kinds of code.
-    expect(instruction.value).toContain('python reshape_for_lit_orbit.py');
+    expect(instruction.value).toContain('python reshape_for_litorbits.py');
     await user.click(screen.getByRole('tab', { name: 'Google Colab' }));
     expect(instruction.value).toContain('files.upload()');
     expect(screen.getByRole('tab', { name: 'Google Colab' }).getAttribute('aria-selected')).toBe('true');

@@ -9,7 +9,7 @@ import { FIGURE_FONT, type Colour, type Figure, type Shape, type Stroke } from '
  */
 
 /** The id of the <metadata> element that holds the record, to find it by. */
-export const SVG_PROVENANCE_ID = 'lit-orbit-provenance';
+export const SVG_PROVENANCE_ID = 'litorbits-provenance';
 
 export interface SvgOptions {
   /** The figure's title, for screen readers and file browsers. */

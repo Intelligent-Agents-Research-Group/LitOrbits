@@ -60,7 +60,7 @@ export async function figureFile(
   });
   const provenance = serialiseProvenance(record);
   const info = FIGURE_FORMATS.find((option) => option.id === format) ?? FIGURE_FORMATS[0];
-  const base = slug(input.batch.name.replace(/\.[a-z0-9]+$/i, '')) || 'lit-orbit';
+  const base = slug(input.batch.name.replace(/\.[a-z0-9]+$/i, '')) || 'litorbits';
   const name = `${base}-orbit.${info.extension}`;
   const recordFile = {
     name: `${base}-orbit-provenance.json`,

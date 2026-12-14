@@ -31,14 +31,14 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
 
   componentDidCatch(cause: unknown, info: ErrorInfo) {
     // The component stack says which panel threw, which the message alone does not.
-    console.error('Lit Orbit stopped while rendering', cause, info.componentStack);
+    console.error('LitOrbits stopped while rendering', cause, info.componentStack);
   }
 
   render() {
     if (this.state.message === null) return this.props.children;
     return (
       <ErrorScreen
-        title="Lit Orbit stopped"
+        title="LitOrbits stopped"
         message={this.state.message}
         hint="Reloading on its own will not help if the setup kept in this browser is what caused it: the same values are read back. Clearing them starts from the batch we ship, and no file of yours leaves this browser either way."
         action={

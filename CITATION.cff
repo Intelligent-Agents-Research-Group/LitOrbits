@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use Lit Orbit in your research, please cite it as below."
-title: "Lit Orbit"
+message: "If you use LitOrbits in your research, please cite it as below."
+title: "LitOrbits"
 abstract: >-
   An orbit view of a literature batch: evidence tiers as rings, a column of
   your choice as wedges, and every study drawn bolder the more of your course
@@ -10,5 +10,5 @@ type: software
 authors:
   - family-names: Liu
     given-names: Jingwen
-repository-code: "https://github.com/Intelligent-Agents-Research-Group/lit-orbit"
+repository-code: "https://github.com/Intelligent-Agents-Research-Group/LitOrbits"
 license: MIT

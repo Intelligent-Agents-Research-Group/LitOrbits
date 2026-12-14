@@ -2,7 +2,7 @@
 {{underline}}
 
 This folder is a complete website: your batch, read the way you set it up in
-Lit Orbit. It needs no build step and no server of its own, so any host of
+LitOrbits. It needs no build step and no server of its own, so any host of
 static files can serve it. The steps below use GitHub Pages, which is free.
 
 Anyone who opens the site can see every study in the batch and download it.
@@ -12,7 +12,7 @@ WHAT IS IN THIS FOLDER
 
   index.html, assets/, favicon.svg   the app
   site.json                          your batch and how it is read
-  LICENSE.txt                        Lit Orbit's licence (MIT)
+  LICENSE.txt                        the LitOrbits licence (MIT)
   THIRD-PARTY-LICENSES.md            the licences of the libraries it bundles
   README.txt, AGENTS.md, CLAUDE.md   instructions for publishing; not part of the site
   .gitignore, .nojekyll              settings for git and GitHub Pages; your computer
@@ -52,7 +52,7 @@ you sign in to GitHub yourself.
 
 CHANGE THE SITE LATER
 
-Open Lit Orbit at {{studioUrl}}
+Open LitOrbits at {{studioUrl}}
 choose "Build your own", and load this folder's site.json as your file:
 everything you set comes back. Change what you need, publish again, and
 unzip the new download into a new folder. Then either upload its files to

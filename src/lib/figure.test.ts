@@ -81,7 +81,7 @@ function input(filters: FilterState = {}, raw: RawRow[] = RAW, name = 'batch.csv
     courseName: 'Intro programming',
     centreLabel: 'Intro programming',
     model,
-    toolUrl: 'https://example.org/lit-orbit/',
+    toolUrl: 'https://example.org/litorbits/',
   };
 }
 
@@ -125,7 +125,7 @@ describe('the provenance record', () => {
     const { record } = await save('svg', input({ Level: ['CS1'], Outcome: [] }));
     expect(record).toMatchObject({
       kind: PROVENANCE_KIND,
-      tool: { name: 'Lit Orbit', version: TOOL_VERSION, url: 'https://example.org/lit-orbit/' },
+      tool: { name: 'LitOrbits', version: TOOL_VERSION, url: 'https://example.org/litorbits/' },
       batch: { name: 'batch.csv', studies: 5, columns: ['Title', 'Tier', 'Role', 'Outcome', 'Level'] },
       settings: {
         courseName: 'Intro programming',

@@ -6,6 +6,7 @@ import { applyAppearance, initialAppearance } from './lib/appearance';
 import { loadExample } from './data/base';
 import type { Preset } from './data/preset';
 import { restoreKeptImport, type KeptImport } from './lib/importStore';
+import { adoptLegacyStorage } from './lib/legacyStorage';
 import { loadSite, presetFromSite, siteStorageNamespace, type SiteInfo } from './lib/site';
 import { setStorageNamespace } from './lib/storage';
 import App from './App.tsx';
@@ -13,13 +14,16 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { NarrowWindowDialog } from './components/NarrowWindowDialog';
 import { StartupError } from './components/StartupError';
 
+// Before anything that was stored is read, the light / dark choice first.
+adoptLegacyStorage();
+
 // Before the first paint, so the page never flashes the light palette.
 applyAppearance(initialAppearance());
 
 const root = createRoot(document.getElementById('root')!);
 
 /**
- * A site published from Lit Orbit is this same app, with a marker in its
+ * A site published from LitOrbits is this same app, with a marker in its
  * index.html naming the site.json that holds its batch. Our own page has no
  * marker, so it is told apart before anything has been fetched - a missing
  * site.json is then an error to report, not a sign that this is our page.
@@ -41,6 +45,8 @@ async function start() {
       const config = await loadSite(siteFile);
       // Before the first render, which is when the app reads what it stored.
       setStorageNamespace(siteStorageNamespace(location.href));
+      // The keys under the site's own namespace, which the call at the top could not see.
+      adoptLegacyStorage();
       preset = presetFromSite(config);
       site = { title: config.title, description: config.description, paper: config.paper, madeWith: config.madeWith };
     } else {

@@ -56,8 +56,8 @@ export function PublishDialog({ setup, draft, onDraftChange, onClose }: PublishD
     try {
       // Loaded on demand: the ZIP writer is only needed by people who publish.
       const { downloadSite } = await import('../lib/publish');
-      // Where this page is served from: the Lit Orbit the site is made with,
-      // and where its author comes back to change it.
+      // Where this page is served from: the copy of LitOrbits the site is made
+      // with, and where its author comes back to change it.
       const studioUrl = new URL('.', location.href).href;
       const config = siteConfigFrom(setup, {
         title: form.title,
